@@ -1,0 +1,6 @@
+packages:
+  - "libs/*"
+  - "apps/*"
+  - "web/packages/*"
+  - "web/admin-dashboard"
+  - "web/clinic-dashboard"

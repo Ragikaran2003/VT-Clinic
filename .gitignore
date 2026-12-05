@@ -1,0 +1,68 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build & TypeScript outputs
+dist/
+build/
+out/
+*.tsbuildinfo
+.vite/
+.turbo/
+.cache/
+coverage/
+
+# Environment & Secrets (never commit real secrets!)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# React Native / Metro / Android
+.metro-health-check*
+mobile/**/.gradle/
+mobile/**/android/build/
+mobile/**/android/app/build/
+mobile/**/android/.cxx/
+mobile/**/android/app/.cxx/
+mobile/**/android/local.properties
+mobile/**/android/captures/
+mobile/**/android/gradlew.bat.bak
+*.apk
+*.aab
+*.ap_
+*.dex
+*.hprof
+*.jks
+*.keystore
+!mobile/**/android/app/debug.keystore
+
+# React Native / iOS
+mobile/**/ios/Pods/
+mobile/**/ios/build/
+mobile/**/ios/.xcode.env.local
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+xcuserdata/
+*.xccheckout
+*.moved-aside
+DerivedData/
+*.ipa
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo

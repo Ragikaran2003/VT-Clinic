@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@source "../../packages/ui/src";
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
+}

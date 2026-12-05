@@ -1,0 +1,33 @@
+{
+  "name": "vt-clinic",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VT Clinic - Sri Lanka Multi-Clinic Healthcare Marketplace (NestJS Microservices, React Web, React Native Mobile)",
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "infra:up": "docker compose up -d postgres redis rabbitmq",
+    "infra:down": "docker compose down",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev --name init",
+    "db:push": "prisma db push",
+    "db:seed": "tsx prisma/seed.ts",
+    "dev:gateway": "pnpm --filter @vt-clinic/api-gateway dev",
+    "dev:admin": "pnpm --filter @vt-clinic/admin-dashboard dev",
+    "dev:clinic": "pnpm --filter @vt-clinic/clinic-dashboard dev",
+    "build:libs": "pnpm --filter \"@vt-clinic/lib-*\" build",
+    "build:web": "pnpm --filter @vt-clinic/ui build && pnpm --filter @vt-clinic/admin-dashboard build && pnpm --filter @vt-clinic/clinic-dashboard build",
+    "build:backend": "pnpm --filter \"@vt-clinic/*-service\" --filter @vt-clinic/api-gateway build",
+    "typecheck:web": "pnpm --filter @vt-clinic/ui typecheck && pnpm --filter @vt-clinic/admin-dashboard typecheck && pnpm --filter @vt-clinic/clinic-dashboard typecheck",
+    "typecheck:mobile": "pnpm --filter @vt-clinic/mobile typecheck",
+    "typecheck:all": "pnpm typecheck:web && pnpm typecheck:mobile"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "prisma": "^6.5.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.5.0"
+  }
+}

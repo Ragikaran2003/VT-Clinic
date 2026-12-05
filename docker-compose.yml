@@ -1,0 +1,58 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: vt-clinic-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-vtclinic}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vtclinic_dev_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-vt_clinic}
+      TZ: UTC
+    ports:
+      - "5433:5432"
+    volumes:
+      - vt_postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vtclinic -d vt_clinic"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: vt-clinic-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    ports:
+      - "6380:6379"
+    volumes:
+      - vt_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: vt-clinic-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-vtclinic}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-vtclinic_dev_pass}
+    ports:
+      - "5673:5672"
+      - "15673:15672"
+    volumes:
+      - vt_rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+
+volumes:
+  vt_postgres_data:
+  vt_redis_data:
+  vt_rabbitmq_data:
