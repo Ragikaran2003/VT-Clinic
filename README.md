@@ -33,3 +33,20 @@ pnpm dev:gateway
 pnpm dev:admin   # http://localhost:5173
 pnpm dev:clinic  # http://localhost:5174
 ```
+
+## Seeded Demo Accounts (Local Dev)
+
+| Role | Mobile / Email | Password |
+|---|---|---|
+| **Platform Admin** | `admin@vtclinic.lk` / `+94770000001` | `Admin@1234` |
+| **Clinic Admin / Reception** | `owner@jaffnamedical.lk` / `+94770000002` | `Clinic@1234` |
+| **Verified Doctor** | `aravindan@vtclinic.lk` / `+94770000003` | `Doctor@1234` |
+| **Patient** | `kasun@example.lk` / `+94770000004` | `Patient@1234` |
+
+## Local Ports Summary
+
+- **API Gateway & Swagger**: `http://localhost:3000/api/v1` (`/api/docs`)
+- **Domain Microservices**: Ports `3001` – `3012` (`/health`)
+- **Admin Dashboard**: `http://localhost:5173`
+- **Clinic Dashboard**: `http://localhost:5174`
+- **PostgreSQL / Redis / RabbitMQ**: `5433` / `6380` / `5673` (Management UI: `15673`)
